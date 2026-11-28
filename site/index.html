@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formasi S-1 Sistem Informasi · Seleksi CASN Nasional 2026 · Formasi SI CASN 2026</title>
+  <meta name="description" content="Daftar formasi S-1 Sistem Informasi untuk Seleksi CASN Nasional 2026. Sumber data SSCASN BKN. Data belum final.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23269dd8'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261128g">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">Formasi SI · CASN 2026</a>
+      <nav class="header-nav" aria-label="Tautan sumber">
+        <a class="source-link" href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener">Sumber: SSCASN BKN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Formasi S-1 Sistem Informasi</h1>
+      <p class="hero-subtitle">Seleksi CASN Nasional 2026</p>
+      <span class="badge badge-warning">Data belum final</span>
+    </section>
+
+    <section class="panel info-bar" aria-label="Informasi data">
+      <p class="data-updated" id="data-updated" aria-live="polite">Data diperbarui: —</p>
+    </section>
+
+    <section class="stats" aria-label="Ringkasan data">
+      <div class="card stat-card">
+        <span class="stat-number" id="stat-total-lowongan">—</span>
+        <span class="stat-label">Total Lowongan</span>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-number" id="stat-total-formasi">—</span>
+        <span class="stat-label">Formasi</span>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-number" id="stat-instansi">—</span>
+        <span class="stat-label">Instansi</span>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-number" id="stat-lokasi">—</span>
+        <span class="stat-label">Lokasi</span>
+      </div>
+    </section>
+
+    <section class="panel filters" aria-labelledby="filters-title">
+      <h2 class="panel-title" id="filters-title">Filter</h2>
+      <div class="filter-grid">
+        <div class="field field-search">
+          <label for="filter-q">Cari jabatan/instansi/lokasi</label>
+          <input type="search" id="filter-q" name="filter-q" placeholder="Cari jabatan/instansi/lokasi" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter-instansi">Instansi</label>
+          <select id="filter-instansi" name="filter-instansi">
+            <option value="">Semua instansi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-lokasi">Lokasi</label>
+          <select id="filter-lokasi" name="filter-lokasi">
+            <option value="">Semua lokasi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-jenis">Jenis formasi</label>
+          <select id="filter-jenis" name="filter-jenis">
+            <option value="">Semua jenis formasi</option>
+          </select>
+        </div>
+        <div class="field field-action">
+          <button type="button" class="btn btn-secondary" id="filter-reset">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="active-filters" id="active-filters" aria-label="Filter aktif"></div>
+
+    <p class="result-info" id="result-info" aria-live="polite">Memuat data…</p>
+
+    <div class="loading" id="loading" role="status" aria-label="Memuat data" aria-live="polite">
+      <div class="skeleton skeleton-row"></div>
+      <div class="skeleton skeleton-row"></div>
+      <div class="skeleton skeleton-row"></div>
+      <div class="skeleton skeleton-row"></div>
+      <div class="skeleton skeleton-row"></div>
+    </div>
+
+    <div class="state state-error" id="error-state" hidden>
+      <p id="error-message">Gagal memuat data. Periksa koneksi Anda lalu coba lagi.</p>
+      <button type="button" class="btn btn-primary" id="retry-btn">Coba lagi</button>
+    </div>
+
+    <div class="state state-empty" id="empty-state" hidden>
+      <p>Tidak ada data yang cocok dengan filter.</p>
+    </div>
+
+    <div class="table-wrap" id="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col" data-sort="instansi">Instansi</th>
+            <th scope="col" data-sort="jabatan">Jabatan</th>
+            <th scope="col" data-sort="lokasi">Lokasi</th>
+            <th scope="col" data-sort="jenis">Jenis</th>
+            <th scope="col" data-sort="jumlah">Jumlah</th>
+            <th scope="col" data-sort="usia">Usia</th>
+            <th scope="col" data-sort="gaji">Gaji</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+
+    <div class="card-list" id="card-list"></div>
+
+    <nav class="pagination" id="pagination" aria-label="Navigasi halaman" hidden></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-title"><strong>Sumber data: SSCASN BKN</strong></p>
+      <p class="footer-disclaimer">Data belum final dan dapat berubah sewaktu-waktu.</p>
+      <p class="footer-year">Formasi SI · CASN · Tahun 2026</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel" role="document">
+      <button type="button" class="btn btn-secondary modal-close" id="modal-close" aria-label="Tutup">×</button>
+      <h2 id="modal-title"></h2>
+      <p class="modal-instansi" id="modal-instansi"></p>
+      <div class="modal-meta" id="modal-meta"></div>
+      <section class="jobdesc" id="modal-jobdesc">
+        <h3>Jobdesc</h3>
+        <div class="jobdesc-body"></div>
+      </section>
+      <section class="persyaratan" aria-labelledby="modal-persyaratan-title">
+        <h3 id="modal-persyaratan-title">Persyaratan</h3>
+        <ol id="modal-persyaratan"></ol>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js?v=20261128g" defer></script>
+</body>
+</html>
