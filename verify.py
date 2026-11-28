@@ -6,7 +6,9 @@ Validasi `data/formasi.json` + `data/formasi.csv`, kumpulkan SEMUA kegagalan
   exit 0 + "SEMUA PEMERIKSAAN LOLOS" bila semua OK
   exit 1 + "N PEMERIKSAAN GAGAL"     bila ada kegagalan
 
-CLI opsional: --data PATH (default data/formasi.json), --csv PATH (default data/formasi.csv)
+CLI opsional: --data PATH (default data/formasi.json), --csv PATH (default data/formasi.csv),
+--strict untuk ikut mengecek angka acuan (total baris/lowongan, instansi, lokasi,
+jenis formasi) sesuai konstanta EXPECTED_* (default: hanya struktural).
 Python 3.15, stdlib saja.
 """
 
@@ -22,12 +24,12 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 # --- Konstanta acuan -------------------------------------------------------
-EXPECTED_TOTAL_ROWS = 98
-EXPECTED_TOTAL_LOWONGAN = 1386
+EXPECTED_TOTAL_ROWS = 594
+EXPECTED_TOTAL_LOWONGAN = 2715
 EXPECTED_EVENT = "Seleksi CASN Nasional 2026"
 EXPECTED_FILTER_PENDIDIKAN = "S-1 SISTEM INFORMASI"
-EXPECTED_INSTANSI = 6
-EXPECTED_LOKASI = 82
+EXPECTED_INSTANSI = 9
+EXPECTED_LOKASI = 555
 EXPECTED_JENIS_FORMASI = 4
 EXPECTED_TZ_OFFSET = timedelta(hours=7)
 
@@ -119,6 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--data", default=DEFAULT_DATA, help="path JSON formasi (default data/formasi.json)")
     parser.add_argument("--csv", default=DEFAULT_CSV, help="path CSV formasi (default data/formasi.csv)")
+    parser.add_argument("--strict", action="store_true", help="cek juga angka acuan EXPECTED_* (total baris/lowongan, instansi, lokasi, jenis)")
     args = parser.parse_args(argv)
 
     # konsol Windows aman untuk output non-ASCII
@@ -214,9 +217,11 @@ def main(argv: list[str] | None = None) -> int:
         v = m.get("total_lowongan")
         return v == total, f"total_lowongan={v!r} sum(jumlah)={total}"
 
-    guarded("2.meta.total_rows == 98", chk_total_rows_expected)
+    if args.strict:
+        guarded(f"2.meta.total_rows == {EXPECTED_TOTAL_ROWS}", chk_total_rows_expected)
     guarded("2.meta.total_rows == len(rows)", chk_total_rows_len)
-    guarded("2.meta.total_lowongan == 1386", chk_total_lowongan_expected)
+    if args.strict:
+        guarded(f"2.meta.total_lowongan == {EXPECTED_TOTAL_LOWONGAN}", chk_total_lowongan_expected)
     guarded("2.meta.total_lowongan == sum(jumlah)", chk_total_lowongan_sum)
 
     # ================= 3. meta.final / event / filter_pendidikan / snapshot =================
@@ -291,9 +296,10 @@ def main(argv: list[str] | None = None) -> int:
         n = _unique_count("jenis_formasi")
         return n == EXPECTED_JENIS_FORMASI, f"unik jenis_formasi={n} diharapkan={EXPECTED_JENIS_FORMASI}"
 
-    guarded("5.unik.instansi == 6", chk_unik_instansi)
-    guarded("5.unik.lokasi == 82", chk_unik_lokasi)
-    guarded("5.unik.jenis_formasi == 4", chk_unik_jenis)
+    if args.strict:
+        guarded("5.unik.instansi == 6", chk_unik_instansi)
+        guarded("5.unik.lokasi == 82", chk_unik_lokasi)
+        guarded("5.unik.jenis_formasi == 4", chk_unik_jenis)
 
     # ================= 6. id unik, tidak None/kosong =================
     def chk_id_kosong():
@@ -385,7 +391,7 @@ def main(argv: list[str] | None = None) -> int:
 
     guarded("9.jumlah > 0", chk_jumlah_positif)
 
-    # ================= 10. data/formasi.csv: ada, header persis, 98 baris data =================
+    # ================= 10. data/formasi.csv: ada, header persis, jumlah baris == len(rows) =================
     csv_path = args.csv
     csv_file_ok = os.path.isfile(csv_path)
     add("10.csv.file_ada", csv_file_ok, csv_path if csv_file_ok else f"tidak ada file: {csv_path}")
@@ -396,20 +402,21 @@ def main(argv: list[str] | None = None) -> int:
                 csv_rows = list(csv.reader(f))
         except (csv.Error, UnicodeDecodeError, OSError) as e:
             add("10.csv.header", False, f"CSV tidak bisa dibaca: {e}")
-            add("10.csv.jumlah_baris == 98", False, f"CSV tidak bisa dibaca: {e}")
+            add("10.csv.jumlah_baris == len(rows)", False, f"CSV tidak bisa dibaca: {e}")
         else:
             header = csv_rows[0] if csv_rows else []
             data_rows = [r for r in csv_rows[1:] if r]
             header_ok = header == CSV_HEADER
             add("10.csv.header", header_ok, "header persis" if header_ok else f"header={header!r}")
+            expected_csv = len(rows) if rows_ok else None
             add(
-                "10.csv.jumlah_baris == 98",
-                len(data_rows) == EXPECTED_TOTAL_ROWS,
-                f"jumlah baris data={len(data_rows)} diharapkan={EXPECTED_TOTAL_ROWS}",
+                "10.csv.jumlah_baris == len(rows)",
+                expected_csv is not None and len(data_rows) == expected_csv,
+                f"jumlah baris data={len(data_rows)} diharapkan={expected_csv}",
             )
     else:
         add("10.csv.header", False, "tidak bisa memeriksa: file tidak ada")
-        add("10.csv.jumlah_baris == 98", False, "tidak bisa memeriksa: file tidak ada")
+        add("10.csv.jumlah_baris == len(rows)", False, "tidak bisa memeriksa: file tidak ada")
 
     # ================= output =================
     name_w = max([len(c.name) for c in results] + [len("PEMERIKSAAN")])

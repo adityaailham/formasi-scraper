@@ -6,7 +6,7 @@ dengan kualifikasi pendidikan **S-1 Sistem Informasi**.
 - Sumber: API publik SSCASN BKN — `https://api-rekrutmen.bkn.go.id/portal/api/spf`
   (halaman asal: `https://sscasn.bkn.go.id/daftar-formasi/`)
 - Cakupan: 1 event (Seleksi CASN Nasional 2026), 1 token pendidikan
-  (`S-1 SISTEM INFORMASI`) → **98 baris formasi / 1.386 lowongan**
+  (`S-1 SISTEM INFORMASI`) → **594 baris formasi / 2.715 lowongan**
 - Status data: **belum final** — SSCASN dapat mengubah data sewaktu-waktu.
 
 > Proyek ini bukan situs resmi. Selalu cocokkan dengan `sscasn.bkn.go.id`
@@ -105,25 +105,29 @@ Catatan:
 
 | Ukuran | Nilai |
 |---|---|
-| Baris formasi | 98 |
-| Total lowongan | 1.386 |
-| Instansi | 6 |
-| Lokasi | 82 |
+| Baris formasi | 594 |
+| Total lowongan | 2.715 |
+| Instansi | 9 |
+| Lokasi | 555 |
 | Jenis formasi | 4 |
 | Baris tanpa jobdesc | 10 (semua Kementerian Hukum) |
 
-Sebaran lowongan: Mahkamah Agung 716 · Kementerian Hukum 276 · Kejaksaan 260 ·
-Polri 62 · BPK 40 · Kementerian Koperasi 32.
+Sebaran lowongan: Badan Gizi Nasional 1.239 · Mahkamah Agung 716 ·
+Kementerian Hukum 276 · Kejaksaan 260 · KKP 84 · Polri 62 · BPK 40 ·
+Kementerian Koperasi 32 · Kementerian HAM 6.
 
-Kalau `verify.py` melaporkan angka berbeda, data sumber memang berubah —
-periksa `changes.json` sebelum menyimpulkan ada bug.
+Angka di atas hanya dicek dengan `python verify.py --strict`. Mode default
+(`python verify.py`) hanya memeriksa struktur dan konsistensi internal, jadi
+tidak gagal saat BKN menambah formasi. Kalau `--strict` melaporkan angka
+berbeda, data sumber memang berubah — periksa `changes.json` sebelum
+menyimpulkan ada bug, lalu perbarui angka acuan di `verify.py` dan README.
 
 ## Laporan Excel
 
 `report/Laporan_Formasi_SI_CASN_2026.xlsx` berisi 6 sheet:
 
 1. **Ringkasan** — total lowongan/formasi/instansi/lokasi, sebaran jenis, top instansi
-2. **Detail Formasi** — 98 baris, kolom lengkap + persyaratan digabung
+2. **Detail Formasi** — 594 baris, kolom lengkap + persyaratan digabung
 3. **Per Instansi** — jumlah baris & lowongan per instansi
 4. **Per Lokasi** — jumlah baris & lowongan per lokasi
 5. **Kualifikasi** — token pendidikan unik + frekuensi
