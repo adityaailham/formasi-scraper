@@ -1,4 +1,1 @@
-pip freeze > requirements.txt
-git add requirements.txt
-git commit -m "chore: tambah requirements.txt"
-git push
+openpyxl
