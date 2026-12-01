@@ -3,10 +3,11 @@
 Website lokal + laporan Excel untuk data formasi **Seleksi CASN Nasional 2026**
 dengan kualifikasi pendidikan **S-1 Sistem Informasi**.
 
-- Sumber: API publik SSCASN BKN — `https://api-rekrutmen.bkn.go.id/portal/api/spf`
+- Sumber: API publik SSCASN BKN — `https://api-rekrutmen.bkn.go.id/portal/api/event`
+  (daftar event) lalu `/portal/api/spf/<event_id>` (formasi per event)
   (halaman asal: `https://sscasn.bkn.go.id/daftar-formasi/`)
 - Cakupan: 1 event (Seleksi CASN Nasional 2026), 1 token pendidikan
-  (`S-1 SISTEM INFORMASI`) → **594 baris formasi / 2.715 lowongan**
+  (`S-1 SISTEM INFORMASI`) → **1.243 baris formasi / 4.403 lowongan**
 - Status data: **belum final** — SSCASN dapat mengubah data sewaktu-waktu.
 
 > Proyek ini bukan situs resmi. Selalu cocokkan dengan `sscasn.bkn.go.id`
@@ -16,6 +17,8 @@ dengan kualifikasi pendidikan **S-1 Sistem Informasi**.
 
 ```
 scrapper/
+├── start.bat                  # one-click start: scrape → build → report → verify → server & browser
+├── start.ps1                  # versi PowerShell dari one-click start
 ├── scrape.py                  # API → snapshot mentah + meta
 ├── build.py                   # snapshot → formasi.json / .csv / changes.json
 ├── verify.py                  # pemeriksaan integritas data
@@ -35,6 +38,28 @@ scrapper/
 └── report/
     └── Laporan_Formasi_SI_CASN_2026.xlsx
 ```
+
+## Cara Cepat: One-Click Start
+
+Cukup **dobel-klik file `start.bat`** di Windows Explorer (atau jalankan dari terminal):
+
+```powershell
+.\start.bat
+```
+
+Skrip ini akan secara otomatis:
+1. Mengunduh data formasi terbaru dari API SSCASN BKN (`scrape.py`).
+2. Memproses snapshot mentah menjadi data bersih web dan spreadsheet (`build.py`).
+3. Menghasilkan laporan Excel 6 sheet (`report.py`).
+4. Memeriksa validitas dan integritas data (`verify.py`).
+5. Membuka browser default secara otomatis ke <http://localhost:8000/site/>.
+6. Menjalankan Python web server di port 8000 dari root proyek.
+
+> **Tips / Opsi tambahan:**
+> - `.\start.bat 8010` — jalankan di port lain jika port 8000 sedang terpakai.
+> - `.\start.bat --skip-scrape` — lewati unduhan API SSCASN dan gunakan snapshot lokal yang ada.
+> - `.\start.bat --serve-only` — langsung jalankan server dan buka browser tanpa update data.
+> - Tersedia juga `.\start.ps1` untuk pengguna PowerShell.
 
 ## Kebutuhan
 
@@ -95,7 +120,8 @@ Catatan:
 - `changes.json` membandingkan hasil build sekarang dengan `formasi.json`
   sebelumnya, jadi urutannya harus **scrape → build**, bukan build berulang
   tanpa scrape baru.
-- `scrape.py --timeout 30` mengubah batas waktu HTTP (default 60 detik).
+- `scrape.py --timeout 30` mengubah batas waktu HTTP (default 180 detik;
+  payload satu event ±55 MB).
 - `verify.py --data <path> --csv <path>` untuk memeriksa file lain.
 - API SSCASN menolak permintaan dengan `Origin` asing (403), jadi data
   **tidak bisa** diambil langsung oleh browser pengunjung. Selalu lewat
@@ -105,16 +131,16 @@ Catatan:
 
 | Ukuran | Nilai |
 |---|---|
-| Baris formasi | 594 |
-| Total lowongan | 2.715 |
-| Instansi | 9 |
-| Lokasi | 555 |
+| Baris formasi | 1.243 |
+| Total lowongan | 4.403 |
+| Instansi | 18 |
+| Lokasi | 954 |
 | Jenis formasi | 4 |
 | Baris tanpa jobdesc | 10 (semua Kementerian Hukum) |
 
 Sebaran lowongan: Badan Gizi Nasional 1.239 · Mahkamah Agung 716 ·
-Kementerian Hukum 276 · Kejaksaan 260 · KKP 84 · Polri 62 · BPK 40 ·
-Kementerian Koperasi 32 · Kementerian HAM 6.
+Kementerian Kehutanan 527 · Imigrasi dan Pemasyarakatan 453 · BPS 283 ·
+Kementerian Hukum 276 · Kejaksaan 260.
 
 Angka di atas hanya dicek dengan `python verify.py --strict`. Mode default
 (`python verify.py`) hanya memeriksa struktur dan konsistensi internal, jadi
@@ -127,7 +153,7 @@ menyimpulkan ada bug, lalu perbarui angka acuan di `verify.py` dan README.
 `report/Laporan_Formasi_SI_CASN_2026.xlsx` berisi 6 sheet:
 
 1. **Ringkasan** — total lowongan/formasi/instansi/lokasi, sebaran jenis, top instansi
-2. **Detail Formasi** — 594 baris, kolom lengkap + persyaratan digabung
+2. **Detail Formasi** — 1.243 baris, kolom lengkap + persyaratan digabung
 3. **Per Instansi** — jumlah baris & lowongan per instansi
 4. **Per Lokasi** — jumlah baris & lowongan per lokasi
 5. **Kualifikasi** — token pendidikan unik + frekuensi
@@ -172,6 +198,7 @@ User-Agent netral karena WAF BKN menolak UA yang mengandung `scraper`.
 |---|---|
 | Halaman kosong, pesan gagal memuat, 404 `formasi.json` | Server dijalankan di dalam `site/`; jalankan dari root proyek |
 | Halaman dibuka dengan dobel klik `index.html` (alamat `file://`) | Browser memblokir `fetch` dari `file://`. Jalankan `python -m http.server 8000` lalu buka `http://localhost:8000/site/` |
+| `scrape.py` gagal 404 `Cannot GET /api/spf` | Endpoint daftar pindah ke `/portal/api/spf/<event_id>`; skrip sudah mengambil `event_id` dari `/portal/api/event`. Jangan kembalikan ke URL lama. |
 | `scrape.py` gagal 403 `bot access not allowed` | WAF BKN memblokir UA yang mengandung `scraper`, atau ada `Origin` asing. Skrip memakai UA netral dan tanpa Origin; jangan ubah ke UA bot. |
 | `verify.py` exit 1 | Baca baris `FAIL` yang dicetak; bandingkan dengan `changes.json` |
 | Port 8000 dipakai | `python -m http.server 8010` lalu buka port yang sesuai |

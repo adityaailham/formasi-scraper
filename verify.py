@@ -24,12 +24,12 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 # --- Konstanta acuan -------------------------------------------------------
-EXPECTED_TOTAL_ROWS = 594
-EXPECTED_TOTAL_LOWONGAN = 2715
+EXPECTED_TOTAL_ROWS = 1243
+EXPECTED_TOTAL_LOWONGAN = 4403
 EXPECTED_EVENT = "Seleksi CASN Nasional 2026"
 EXPECTED_FILTER_PENDIDIKAN = "S-1 SISTEM INFORMASI"
-EXPECTED_INSTANSI = 9
-EXPECTED_LOKASI = 555
+EXPECTED_INSTANSI = 18
+EXPECTED_LOKASI = 954
 EXPECTED_JENIS_FORMASI = 4
 EXPECTED_TZ_OFFSET = timedelta(hours=7)
 

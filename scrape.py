@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Scraper API formasi SSCASN (BKN).
 
-Mengambil data formasi dari API publik
-https://api-rekrutmen.bkn.go.id/portal/api/spf (GET, tanpa autentikasi,
-tanpa parameter), memvalidasi respons, lalu menyimpan snapshot JSON mentah
-(terdekompresi, JSON utuh) beserta sidecar meta JSON. Hanya memakai Python
-standard library.
+Mengambil data formasi dari API publik BKN dalam dua langkah:
+1. GET https://api-rekrutmen.bkn.go.id/portal/api/event — daftar event;
+2. GET https://api-rekrutmen.bkn.go.id/portal/api/spf/<event_id> — formasi
+   untuk event "Seleksi CASN Nasional 2026".
+
+Respons divalidasi, lalu disimpan sebagai snapshot JSON mentah (terdekompresi,
+JSON utuh) beserta sidecar meta JSON. Hanya memakai Python standard library.
 
 Situs sumber: https://sscasn.bkn.go.id/daftar-formasi/
 
@@ -29,14 +31,17 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-API_URL = "https://api-rekrutmen.bkn.go.id/portal/api/spf"
+API_BASE = "https://api-rekrutmen.bkn.go.id"
+EVENT_URL = f"{API_BASE}/portal/api/event"
+API_URL = f"{API_BASE}/portal/api/spf"  # daftar formasi: API_URL/<event_id>
+EVENT_NAME = "Seleksi CASN Nasional 2026"
 SOURCE_SITE = "https://sscasn.bkn.go.id/daftar-formasi/"
 # WAF BKN menolak UA yang mengandung "scraper" (403 bot access not allowed).
 USER_AGENT = f"formasi-si/1.0 (+{SOURCE_SITE})"
 TZ_WIB = timezone(timedelta(hours=7))  # Asia/Jakarta, offset +07:00
 MAX_RETRIES = 3
 BACKOFF_SECONDS = (1, 2, 4)
-DEFAULT_TIMEOUT = 60
+DEFAULT_TIMEOUT = 180
 DEFAULT_OUT_DIR = "data/raw"
 SNAPSHOT_PREFIX = "spf"
 TIMESTAMP_FORMAT = "%Y%m%d-%H%M%S"
@@ -106,11 +111,8 @@ def fetch(url: str, timeout: float) -> tuple[bytes, int]:
     raise ScrapeError(f"Gagal mengambil {url}: {last_exc}")
 
 
-def validate_payload(body: bytes, url: str) -> int:
-    """Validasi respons; kembalikan jumlah baris ``data``.
-
-    Wajib: ``error == false`` dan ``data`` adalah list tidak kosong.
-    """
+def parse_payload(body: bytes, url: str) -> dict:
+    """Decode JSON dan pastikan berbentuk objek dengan ``error == false``."""
     try:
         text = body.decode("utf-8")
     except UnicodeDecodeError as exc:
@@ -128,6 +130,29 @@ def validate_payload(body: bytes, url: str) -> int:
             f"(error={payload.get('error')!r}, "
             f"message={payload.get('message')!r})"
         )
+    return payload
+
+
+def resolve_event_id(body: bytes, url: str) -> str:
+    """Ambil ``event_id`` untuk ``EVENT_NAME`` dari respons ``/portal/api/event``."""
+    payload = parse_payload(body, url)
+    data = payload.get("data")
+    if not isinstance(data, list):
+        raise ScrapeError("Respons tidak valid: field 'data' bukan list.")
+    for item in data:
+        if isinstance(item, dict) and item.get("nama_event") == EVENT_NAME:
+            event_id = item.get("event_id")
+            if isinstance(event_id, str) and event_id.strip():
+                return event_id.strip()
+    raise ScrapeError(f'Event "{EVENT_NAME}" tidak ditemukan di {url}')
+
+
+def validate_payload(body: bytes, url: str) -> int:
+    """Validasi respons; kembalikan jumlah baris ``data``.
+
+    Wajib: ``error == false`` dan ``data`` adalah list tidak kosong.
+    """
+    payload = parse_payload(body, url)
     data = payload.get("data")
     if not isinstance(data, list):
         raise ScrapeError("Respons tidak valid: field 'data' bukan list.")
@@ -177,8 +202,11 @@ def main(argv: list[str] | None = None) -> int:
     meta_path = out_dir
     try:
         out_dir.mkdir(parents=True, exist_ok=True)
-        body, http_status = fetch(API_URL, args.timeout)
-        row_count = validate_payload(body, API_URL)
+        events_body, _ = fetch(EVENT_URL, args.timeout)
+        event_id = resolve_event_id(events_body, EVENT_URL)
+        url = f"{API_URL}/{event_id}"
+        body, http_status = fetch(url, args.timeout)
+        row_count = validate_payload(body, url)
 
         fetched_at = datetime.now(TZ_WIB)
         stem = unique_stem(out_dir, fetched_at)
@@ -188,7 +216,9 @@ def main(argv: list[str] | None = None) -> int:
         snapshot_path.write_bytes(body)
         meta = {
             "fetched_at": fetched_at.isoformat(),
-            "url": API_URL,
+            "url": url,
+            "event": EVENT_NAME,
+            "event_id": event_id,
             "http_status": http_status,
             "bytes": len(body),
             "sha256": hashlib.sha256(body).hexdigest(),
