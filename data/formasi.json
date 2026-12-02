@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T17:44:06.146117+07:00",
+    "generated_at": "2026-12-03T01:06:19.610431+07:00",
     "source": "https://api-rekrutmen.bkn.go.id/portal/api/spf",
     "source_page": "https://sscasn.bkn.go.id/daftar-formasi/",
     "event": "Seleksi CASN Nasional 2026",
@@ -8,7 +8,7 @@
     "final": false,
     "total_rows": 1243,
     "total_lowongan": 4403,
-    "snapshot": "spf_20261201-174356.json"
+    "snapshot": "spf_20261203-010618.json"
   },
   "rows": [
     {
