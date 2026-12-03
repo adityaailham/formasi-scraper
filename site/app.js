@@ -53,6 +53,7 @@ function cacheElements() {
   els.filterInstansi = document.getElementById("filter-instansi");
   els.filterLokasi = document.getElementById("filter-lokasi");
   els.filterJenis = document.getElementById("filter-jenis");
+  els.filterSort = document.getElementById("filter-sort");
   els.filterReset = document.getElementById("filter-reset");
   els.activeFilters = document.getElementById("active-filters");
   els.resultInfo = document.getElementById("result-info");
@@ -74,6 +75,8 @@ function cacheElements() {
   els.modalTitle = document.getElementById("modal-title");
   els.modalInstansi = document.getElementById("modal-instansi");
   els.modalMeta = document.getElementById("modal-meta");
+  els.modalPendidikan = document.getElementById("modal-pendidikan");
+  els.modalPendidikanTitle = document.getElementById("modal-pendidikan-title");
   els.modalJobdesc = document.getElementById("modal-jobdesc");
   els.modalJobdescBody = els.modalJobdesc ? els.modalJobdesc.querySelector(".jobdesc-body") : null;
   els.modalPersyaratan = document.getElementById("modal-persyaratan");
@@ -141,12 +144,16 @@ function renderDataUpdated() {
 function normalizeRow(row) {
   const r = row && typeof row === "object" ? row : {};
   const jumlahNum = Number(r.jumlah);
+  const pendidikan = Array.isArray(r.pendidikan_diterima)
+    ? r.pendidikan_diterima.map((s) => normalizeText(s).trim()).filter((s) => s !== "")
+    : [];
   return Object.assign({}, r, {
     instansi: normalizeText(r.instansi),
     jabatan: normalizeText(r.jabatan),
     lokasi: normalizeText(r.lokasi),
     jenis_formasi: normalizeText(r.jenis_formasi),
     jumlah: Number.isFinite(jumlahNum) ? jumlahNum : 0,
+    pendidikan_diterima: pendidikan,
   });
 }
 
@@ -319,12 +326,20 @@ function validateFilters() {
 }
 
 /* ---------- Section 11: kontrol UI sinkron dengan state ---------- */
+function syncSortControl() {
+  if (!els.filterSort) return;
+  const value = state.sort.key + ":" + state.sort.dir;
+  const hasOption = Array.from(els.filterSort.options).some((o) => o.value === value);
+  els.filterSort.value = hasOption ? value : DEFAULT_SORT.key + ":" + DEFAULT_SORT.dir;
+}
+
 function syncControls() {
   // state -> DOM saja; validasi nilai filter dilakukan di validateFilters()
   if (els.filterQ) els.filterQ.value = state.filters.q;
   if (els.filterInstansi) els.filterInstansi.value = state.filters.instansi;
   if (els.filterLokasi) els.filterLokasi.value = state.filters.lokasi;
   if (els.filterJenis) els.filterJenis.value = state.filters.jenis;
+  syncSortControl();
 }
 
 /* ---------- Section 12: chip filter aktif (textContent, bukan innerHTML) ---------- */
@@ -531,6 +546,7 @@ function renderSortHeaders() {
     const ind = th.querySelector(".sort-indicator");
     if (ind) ind.textContent = active ? (state.sort.dir === "asc" ? "▲" : "▼") : "";
   }
+  syncSortControl();
 }
 
 /* ---------- Section 17b: paginasi ---------- */
@@ -705,6 +721,15 @@ function renderModalMeta(row) {
   els.modalMeta.replaceChildren(frag);
 }
 
+function renderModalPendidikan(row) {
+  const items = Array.isArray(row.pendidikan_diterima) ? row.pendidikan_diterima : [];
+  const cleaned = items.map((s) => normalizeText(s).trim()).filter((s) => s !== "");
+  setText(
+    els.modalPendidikan,
+    cleaned.length ? cleaned.join(" | ") : "Tidak ada kualifikasi pendidikan tercatat."
+  );
+}
+
 function renderModalJobdesc(row) {
   const text = normalizeText(row.jobdesc).trim();
   setText(els.modalJobdescBody, text || "Tidak ada deskripsi untuk formasi ini.");
@@ -744,6 +769,7 @@ function openModal(row, triggerEl) {
   setText(els.modalTitle, row.jabatan || "Detail formasi");
   setText(els.modalInstansi, row.instansi || "");
   renderModalMeta(row);
+  renderModalPendidikan(row);
   renderModalJobdesc(row);
   renderModalPersyaratan(row);
   els.modal.hidden = false;
@@ -833,11 +859,20 @@ function onFilterChange(key, el) {
   updateView();
 }
 
+function onSortChange(el) {
+  const parsed = parseSortParam(el ? el.value : "");
+  if (!parsed) return;
+  state.sort = parsed;
+  state.page = 1;
+  updateView();
+}
+
 function wireEvents() {
   if (els.filterQ) els.filterQ.addEventListener("input", onSearchInput);
   if (els.filterInstansi) els.filterInstansi.addEventListener("change", () => onFilterChange("instansi", els.filterInstansi));
   if (els.filterLokasi) els.filterLokasi.addEventListener("change", () => onFilterChange("lokasi", els.filterLokasi));
   if (els.filterJenis) els.filterJenis.addEventListener("change", () => onFilterChange("jenis", els.filterJenis));
+  if (els.filterSort) els.filterSort.addEventListener("change", () => onSortChange(els.filterSort));
   if (els.filterReset) els.filterReset.addEventListener("click", resetAll);
   if (els.retryBtn) els.retryBtn.addEventListener("click", () => loadData());
   for (const th of els.sortHeaders) {

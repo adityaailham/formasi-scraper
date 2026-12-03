@@ -299,7 +299,7 @@ button {
 
 .filter-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)) auto;
+  grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)) auto;
   gap: 12px;
   align-items: end;
 }
@@ -689,7 +689,10 @@ select {
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
+}
+
+.formasi-card-head .badge-jenis {
+  flex-shrink: 0;
 }
 
 .formasi-card-instansi {
@@ -698,6 +701,7 @@ select {
   color: var(--primary-dark);
   text-transform: uppercase;
   letter-spacing: .02em;
+  min-width: 0;
 }
 
 .badge-jenis {
@@ -897,10 +901,28 @@ body.modal-open {
 }
 
 .jobdesc h3,
+.pendidikan h3,
 .persyaratan h3 {
   font-size: 1rem;
   font-weight: 600;
   margin-block: 16px 8px;
+}
+
+.pendidikan h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pendidikan h3 .section-icon {
+  flex-shrink: 0;
+  color: var(--primary-dark);
+}
+
+.pendidikan-body {
+  color: var(--dark);
+  line-height: 1.7;
+  word-break: break-word;
 }
 
 .jobdesc-body {
@@ -988,10 +1010,19 @@ body.modal-open {
   }
 }
 
-/* <480: stat 1 kolom */
+/* <480: stat tetap 2 kolom supaya tidak 4 kartu menumpuk penuh */
 @media (max-width: 479px) {
   .stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-number {
+    font-size: 1.45rem;
+  }
+
+  .stat-label {
+    font-size: .8rem;
   }
 
   .container {

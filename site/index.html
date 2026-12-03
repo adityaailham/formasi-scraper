@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261128g">
+  <link rel="stylesheet" href="styles.css?v=20261203b">
 </head>
 <body>
   <header class="site-header">
@@ -77,6 +77,25 @@
             <option value="">Semua jenis formasi</option>
           </select>
         </div>
+        <div class="field">
+          <label for="filter-sort">Urutkan</label>
+          <select id="filter-sort" name="filter-sort">
+            <option value="jumlah:desc">Jumlah terbanyak</option>
+            <option value="jumlah:asc">Jumlah tersedikit</option>
+            <option value="gaji:desc">Gaji tertinggi</option>
+            <option value="gaji:asc">Gaji terendah</option>
+            <option value="usia:asc">Usia minimal terendah</option>
+            <option value="usia:desc">Usia minimal tertinggi</option>
+            <option value="instansi:asc">Instansi A–Z</option>
+            <option value="instansi:desc">Instansi Z–A</option>
+            <option value="jabatan:asc">Jabatan A–Z</option>
+            <option value="jabatan:desc">Jabatan Z–A</option>
+            <option value="lokasi:asc">Lokasi A–Z</option>
+            <option value="lokasi:desc">Lokasi Z–A</option>
+            <option value="jenis:asc">Jenis formasi A–Z</option>
+            <option value="jenis:desc">Jenis formasi Z–A</option>
+          </select>
+        </div>
         <div class="field field-action">
           <button type="button" class="btn btn-secondary" id="filter-reset">Reset</button>
         </div>
@@ -141,6 +160,13 @@
       <h2 id="modal-title"></h2>
       <p class="modal-instansi" id="modal-instansi"></p>
       <div class="modal-meta" id="modal-meta"></div>
+      <section class="pendidikan" aria-labelledby="modal-pendidikan-title">
+        <h3 id="modal-pendidikan-title">
+          <svg class="section-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>
+          Kualifikasi Pendidikan
+        </h3>
+        <p class="pendidikan-body" id="modal-pendidikan"></p>
+      </section>
       <section class="jobdesc" id="modal-jobdesc">
         <h3>Jobdesc</h3>
         <div class="jobdesc-body"></div>
@@ -152,6 +178,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261128g" defer></script>
+  <script src="app.js?v=20261203b" defer></script>
 </body>
 </html>
