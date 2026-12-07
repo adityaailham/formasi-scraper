@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T10:47:46.046181+07:00",
+    "generated_at": "2026-12-07T11:08:42.032288+07:00",
     "source": "https://api-rekrutmen.bkn.go.id/portal/api/spf",
     "source_page": "https://sscasn.bkn.go.id/daftar-formasi/",
     "event": "Seleksi CASN Nasional 2026",
@@ -8,7 +8,7 @@
     "final": false,
     "total_rows": 1243,
     "total_lowongan": 4403,
-    "snapshot": "spf_20261206-104744.json"
+    "snapshot": "spf_20261207-110841.json"
   },
   "rows": [
     {
@@ -76818,8 +76818,8 @@
       "jobdesc": "Melakukan kegiatan yang meliputi pengumpulan, pengklasifikasian, persiapan dan pelaksanaan penyuluhan, pemantauan, pengendalian, pemanfaatan, evaluasi dan pelaporan dan penelaahan untuk menyimpulkan dan menyusun rekomendasi di bidang sistem dan teknologi informasi berdasarkan prosedur dan ketentuan yang berlaku agar pelaksanaan pekerjaan sesuai dengan program kerja yang telah disusun",
       "persyaratan": [
         "Sertifikat TOEFL (ITP atau prediction) paling rendah 450 atau skor IELTS paling rendah 5.0 yang diperoleh dalam 2 (dua) tahun terakhir, dikecualikan bagi pelamar kebutuhan khusus putra/putri Papua",
-        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
-        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
       ],
       "pendidikan_diterima": [
         "D-IV TEKNOLOGI REKAYASA KOMPUTER",
@@ -77029,8 +77029,8 @@
       "jobdesc": "Melaksanakan dukungan teknis dalam rangka penyiapan bahan di lingkungan Instansi Pemerintah.",
       "persyaratan": [
         "Bukti predikat lulusan terbaik (cum laude); dan Bukti akreditasi perguruan tinggi dan program studi masing-masing A/Unggul pada saat tanggal kelulusan dari PDDikti/BAN-PT/LAM. Seluruh dokumen digabung dalam 1 (satu) file pdf.",
-        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna).",
-        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;"
+        "Scan berwarna Surat Lamaran dan Pernyataan yang dihasilkan dan diunduh dari laman SSCASN ditandatangani oleh pelamar menggunakan tanda tangan basah atau tanda tangan elektronik, serta dibubuhi meterai tempel atau meterai elektronik (e-meterai) Rp. 10.000,-;",
+        "Transkrip nilai asli (bukan hasil legalisir) yang memuat informasi Indeks Prestasi Kumulatif (IPK) atau nilai bagi lulusan SMA/sederajat. Bagi pelamar lulusan perguruan tinggi dalam negeri, wajib melampirkan sertifikat atau tangkapan layar (screen capture) akreditasi perguruan tinggi dan/atau program studi pada saat tanggal kelulusan dari BAN-PT/PDDikti//LAM. Bagi pelamar lulusan perguruan tinggi luar negeri, wajib melampirkan surat penyetaraan ijazah dan konversi nilai IPK yang diterbitkan oleh kementerian yang membidangi pendidikan tinggi. Seluruh dokumen digabung dalam 1 (satu) dokumen (Scan berwarna)."
       ],
       "pendidikan_diterima": [
         "S-1 SISTEM DAN TEKNOLOGI INFORMASI",
